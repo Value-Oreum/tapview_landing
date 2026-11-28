@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "탭하면, 내 눈에 맞는 화면. 작은 글씨에 멈추는 순간을 줄이는 안드로이드 읽기 보조 앱.",
     start_url: "/",
     display: "standalone",
-    background_color: "#060807",
-    theme_color: "#060807",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     lang: "ko",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

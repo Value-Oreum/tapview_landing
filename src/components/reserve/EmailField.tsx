@@ -52,7 +52,7 @@ export default function EmailField({ value, onChange, id }: { value: string; onC
           value={local}
           onChange={(e) => onLocal(e.target.value)}
         />
-        <span aria-hidden className="text-[1.125rem] font-semibold text-paper/60">
+        <span aria-hidden className="text-[1.125rem] font-semibold text-sub">
           @
         </span>
         <select

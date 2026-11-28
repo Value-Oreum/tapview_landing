@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
-  description: "TapViewの日本リリースのお知らせ登録・ご相談で取得する個人情報の取扱いについて。",
+  description: "TapViewのテスター応募・日本リリースのお知らせ・ご相談で取得する個人情報の取扱いについて。",
   alternates: { canonical: "/ja/privacy", languages: { ko: "/privacy", ja: "/ja/privacy" } },
 };
 
@@ -24,7 +24,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     body: (
       <ul>
         <li>必須：メールアドレス</li>
-        <li>任意：お名前（提携のご相談の場合は会社・団体名）、ご用件、メモ・ご相談内容、ニュース配信の希望</li>
+        <li>任意：お名前（提携のご相談の場合は会社・団体名）、ご用件、使う人・年代・スマートフォンの機種、読みにくくて困る場面・ご相談内容、ニュース配信の希望</li>
         <li>自動で取得するもの：流入経路（utm）、ブラウザの情報</li>
       </ul>
     ),
@@ -33,7 +33,8 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     h: "3. 利用目的",
     body: (
       <ul>
-        <li>日本でのリリースやテスター募集のお知らせ</li>
+        <li>テスターの選考とご案内（初期版のご案内、アンケートのお願い）</li>
+        <li>日本でのリリースのお知らせ</li>
         <li>提携・導入のご相談への返信</li>
         <li>開発ニュースの配信（希望された方のみ）</li>
       </ul>
@@ -43,7 +44,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     h: "4. 保存期間",
     body: (
       <p>
-        日本でのリリースのお知らせを終えるまで保存し、遅くとも2029年12月31日までに削除します。ご相談の内容は、返信後1年以内に削除します。同意を撤回された場合は、速やかに削除します。
+        テスターのご案内と日本でのリリースのお知らせを終えるまで保存し、遅くとも2029年12月31日までに削除します。ご相談の内容は、返信後1年以内に削除します。同意を撤回された場合は、速やかに削除します。
       </p>
     ),
   },
@@ -94,14 +95,14 @@ export default function JaPrivacyPage() {
       <SiteHeader lang="ja" />
       <main className="px-5 pt-36 pb-24 sm:px-10 sm:pt-44">
         <article className="mx-auto max-w-[820px]">
-          <h1 className="text-[clamp(2rem,4.4vw,3.25rem)] font-semibold tracking-[-0.03em] text-paper">プライバシーポリシー</h1>
-          <p className="mt-4 text-[1.0625rem] leading-[1.7] text-paper/60">
-            TapViewチーム（以下「TapView」）は、日本リリースのお知らせ登録と提携のご相談の受付にあたり、個人情報を以下のとおり取り扱います。施行日：2026年11月26日。
+          <h1 className="text-[clamp(2rem,4.4vw,3.25rem)] font-semibold tracking-[-0.03em] text-fg">プライバシーポリシー</h1>
+          <p className="mt-4 text-[1.0625rem] leading-[1.7] text-sub">
+            TapViewチーム（以下「TapView」）は、テスター応募、日本リリースのお知らせ登録、提携のご相談の受付にあたり、個人情報を以下のとおり取り扱います。施行日：2026年11月26日（改定：2026年11月29日、テスター応募を追加）。
           </p>
-          <div className="mt-12 grid gap-10 text-[1.0625rem] leading-[1.8] text-paper/80 [&_li]:mt-1 [&_li]:ml-5 [&_li]:list-disc [&_p+p]:mt-3 [&_p+ul]:mt-3 [&_ul+p]:mt-3">
+          <div className="mt-12 grid gap-10 text-[1.0625rem] leading-[1.8] text-fg/85 [&_li]:mt-1 [&_li]:ml-5 [&_li]:list-disc [&_p+p]:mt-3 [&_p+ul]:mt-3 [&_ul+p]:mt-3">
             {SECTIONS.map((s) => (
               <section key={s.h}>
-                <h2 className="mb-3 text-[1.25rem] font-semibold text-paper">{s.h}</h2>
+                <h2 className="mb-3 text-[1.25rem] font-semibold text-fg">{s.h}</h2>
                 {s.body}
               </section>
             ))}

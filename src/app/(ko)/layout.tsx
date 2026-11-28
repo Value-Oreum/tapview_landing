@@ -14,13 +14,14 @@ export const metadata: Metadata = {
     template: "%s · TapView",
   },
   description:
-    "탭하면, 내 눈에 맞는 화면. 작은 글씨에 멈추는 순간을 줄이는 안드로이드 읽기 보조 앱, 탭뷰. 지금 사전 예약하면 출시 후 1년 무료.",
+    "탭뷰는 내 눈에 맞춰 스마트폰 화면의 가독성을 높여 주는 서비스예요. 탭하면, 내 눈에 딱 맞는 화면. 지금 사전 예약하면 출시 후 1년 무료.",
   applicationName: "TapView",
   keywords: [
     "탭뷰",
     "TapView",
     "노안",
     "작은 글씨",
+    "화면 가독성",
     "글자 크게",
     "읽기 보조 앱",
     "큰 글씨 앱",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     url: "https://tapview.app",
     siteName: "탭뷰 TapView",
     title: "선명하게 보이면, 탭. — 탭뷰 TapView",
-    description: "탭하면, 내 눈에 맞는 화면. 첫눈에 탭! 사전 예약하면 출시 후 1년 무료.",
+    description: "탭하면, 내 눈에 딱 맞는 화면. 내 눈에 맞춰 스마트폰 화면의 가독성을 높여 주는 탭뷰. 사전 예약하면 출시 후 1년 무료.",
     images: [OG_IMAGE.ko],
   },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.ko.url] },
@@ -54,8 +55,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060807",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -66,7 +67,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <PrefsProvider>{children}</PrefsProvider>
-        <div className="grain" aria-hidden="true" />
         {/* 방문 통계(쿠키 없음)·실사용 속도 측정 */}
         <Analytics />
         <SpeedInsights />

@@ -184,19 +184,19 @@ export default function ShareSheet({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center" role="presentation">
-      <button type="button" aria-label="닫기" onClick={close} className="absolute inset-0 bg-ink/70 backdrop-blur-sm" />
+      <button type="button" aria-label="닫기" onClick={close} className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-title"
-        className="relative max-h-[92svh] w-full max-w-[540px] overflow-y-auto rounded-t-[32px] border border-paper/12 bg-[#0d1411] p-6 pb-[max(24px,env(safe-area-inset-bottom))] sm:rounded-[32px] sm:p-8"
+        className="relative max-h-[92svh] w-full max-w-[540px] overflow-y-auto rounded-t-[32px] bg-white p-6 shadow-[0_20px_60px_rgb(0_0_0/0.2)] pb-[max(24px,env(safe-area-inset-bottom))] sm:rounded-[32px] sm:p-8"
       >
         <div className="flex items-center justify-between">
-          <h2 id="share-title" className="text-[1.375rem] font-semibold tracking-[-0.02em] text-paper">
+          <h2 id="share-title" className="text-[1.375rem] font-semibold tracking-[-0.02em] text-fg">
             {done ? "보냈어요!" : "내 링크 공유하기"}
           </h2>
-          <button type="button" onClick={close} aria-label="닫기" className="grid h-10 w-10 place-items-center rounded-full text-paper/70 hover:bg-paper/10">
+          <button type="button" onClick={close} aria-label="닫기" className="grid h-10 w-10 place-items-center rounded-full text-sub hover:bg-soft-2">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -205,17 +205,17 @@ export default function ShareSheet({
 
         {done ? (
           <div className="mt-6 text-center" role="status">
-            <p className="text-[1.125rem] leading-[1.6] text-paper/85">
+            <p className="text-[1.125rem] leading-[1.6] text-fg/85">
               친구가 내 링크로 첫 눈도장을 찍으면 초대 수에 반영돼요.
               <br />
-              <b className="text-tap">{COFFEE_GOAL}명이 되면 아메리카노 1잔!</b>
+              <b className="text-tap-ink">{COFFEE_GOAL}명이 되면 아메리카노 1잔!</b>
             </p>
             {invites !== null && (
-              <p className="mt-2 text-[1rem] font-semibold text-paper/70">
+              <p className="mt-2 text-[1rem] font-semibold text-sub">
                 지금까지 {invites}명 / {COFFEE_GOAL}명
               </p>
             )}
-            {note && <p className="mt-4 rounded-[18px] bg-paper/[0.05] p-4 text-[0.9375rem] leading-[1.6] text-paper/75">{note}</p>}
+            {note && <p className="mt-4 rounded-[18px] bg-soft p-4 text-[0.9375rem] leading-[1.6] text-sub">{note}</p>}
             <div className="mt-6 grid grid-cols-2 gap-3">
               <button type="button" onClick={() => setDone(null)} className="share-btn">
                 한 명 더 보내기
@@ -228,15 +228,15 @@ export default function ShareSheet({
         ) : (
           <>
             <div className="mt-5 flex gap-4">
-              <div className="aspect-[4/5] w-[34%] shrink-0 overflow-hidden rounded-[18px] border border-paper/10 bg-paper/[0.04]">
+              <div className="aspect-[4/5] w-[34%] shrink-0 overflow-hidden rounded-[18px] border border-line bg-soft">
                 {preview ? (
                   <img src={preview} alt="공유할 카드 미리 보기" className="h-full w-full object-cover" />
                 ) : (
-                  <div className="grid h-full place-items-center text-[0.8125rem] text-paper/40">카드 만드는 중…</div>
+                  <div className="grid h-full place-items-center text-[0.8125rem] text-sub">카드 만드는 중…</div>
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-[0.875rem] font-semibold text-paper/60">누구에게 보낼까요?</p>
+                <p className="text-[0.875rem] font-semibold text-sub">누구에게 보낼까요?</p>
                 <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="받는 사람">
                   {(["friend", "parent"] as const).map((k) => (
                     <button
@@ -251,7 +251,7 @@ export default function ShareSheet({
                     </button>
                   ))}
                 </div>
-                <p className="mt-3 line-clamp-4 text-[0.875rem] leading-[1.55] text-paper/60">{t.body}</p>
+                <p className="mt-3 line-clamp-4 text-[0.875rem] leading-[1.55] text-sub">{t.body}</p>
               </div>
             </div>
 
@@ -275,13 +275,13 @@ export default function ShareSheet({
               <button
                 type="button"
                 onClick={() => copy(linkFor(origin, code, "copy"), "내 링크를 복사했어요. 원하는 곳에 붙여 넣으세요.")}
-                className="h-12 text-[0.9375rem] font-semibold text-paper/70 underline-offset-4 hover:text-paper hover:underline"
+                className="h-12 text-[0.9375rem] font-semibold text-sub underline-offset-4 hover:text-fg hover:underline"
               >
                 링크만 복사
               </button>
             </div>
             {note && (
-              <p role="status" className="mt-2 text-center text-[0.9375rem] text-tap">
+              <p role="status" className="mt-2 text-center text-[0.9375rem] text-tap-ink">
                 {note}
               </p>
             )}

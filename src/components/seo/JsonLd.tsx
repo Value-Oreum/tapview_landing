@@ -1,4 +1,4 @@
-import { FAQ_COPY } from "@/components/sections/FaqSection";
+import { FAQ_COPY } from "@/lib/faq";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 

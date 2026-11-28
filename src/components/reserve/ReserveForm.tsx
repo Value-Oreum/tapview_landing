@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DogWalker } from "@/components/DogMotion";
 import { useRouter } from "next/navigation";
-import Dog from "@/components/Dog";
 import EmailField from "./EmailField";
 import { readRef } from "@/lib/ref";
+
+/** 오늘 날짜(YYYY-MM-DD)를 한국 시간 그대로. toISOString()은 UTC라 새벽 0~9시엔 전날이 찍힌다 */
+const localDate = () => new Date().toLocaleDateString("sv-SE");
 
 type Kind = "personal" | "family" | "org";
 
@@ -73,12 +74,12 @@ function Chips({
 function Field({ label, req, hint, children }: { label: string; req?: boolean; hint?: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-[1.0625rem] font-semibold text-paper">
+      <span className="mb-2 block text-[1.0625rem] font-semibold text-fg">
         {label}
-        {req ? <span className="ml-1 text-tap">*</span> : <span className="ml-2 text-[0.875rem] font-normal text-paper/45">선택</span>}
+        {req ? <span className="ml-1 text-forest">*</span> : <span className="ml-2 text-[0.875rem] font-normal text-sub">선택</span>}
       </span>
       {children}
-      {hint && <span className="mt-2 block text-[0.9375rem] text-paper/50">{hint}</span>}
+      {hint && <span className="mt-2 block text-[0.9375rem] text-sub">{hint}</span>}
     </label>
   );
 }
@@ -87,12 +88,12 @@ function Field({ label, req, hint, children }: { label: string; req?: boolean; h
 function FieldBox({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-2 block text-[1.0625rem] font-semibold text-paper">
+      <label htmlFor={htmlFor} className="mb-2 block text-[1.0625rem] font-semibold text-fg">
         {label}
-        <span className="ml-1 text-tap">*</span>
+        <span className="ml-1 text-forest">*</span>
       </label>
       {children}
-      {hint && <span className="mt-2 block text-[0.9375rem] text-paper/50">{hint}</span>}
+      {hint && <span className="mt-2 block text-[0.9375rem] text-sub">{hint}</span>}
     </div>
   );
 }
@@ -103,9 +104,9 @@ const onlyDigits = (v: string) => v.replace(/\D/g, "").slice(0, 11);
 function Group({ label, req, children }: { label: string; req?: boolean; children: React.ReactNode }) {
   return (
     <fieldset>
-      <legend className="mb-3 text-[1.0625rem] font-semibold text-paper">
+      <legend className="mb-3 text-[1.0625rem] font-semibold text-fg">
         {label}
-        {req ? <span className="ml-1 text-tap">*</span> : <span className="ml-2 text-[0.875rem] font-normal text-paper/45">선택</span>}
+        {req ? <span className="ml-1 text-forest">*</span> : <span className="ml-2 text-[0.875rem] font-normal text-sub">선택</span>}
       </legend>
       {children}
     </fieldset>
@@ -176,7 +177,7 @@ export default function ReserveForm() {
       try {
         sessionStorage.setItem(
           "tv-result",
-          JSON.stringify({ code: out.code, kind, beta, dup: out.dup === true, date: new Date().toISOString().slice(0, 10) }),
+          JSON.stringify({ code: out.code, kind, beta, dup: out.dup === true, date: localDate() }),
         );
       } catch {}
       router.push("/reserve/done");
@@ -217,7 +218,7 @@ export default function ReserveForm() {
     <form ref={formRef} onSubmit={submit} noValidate className="relative">
       {/* 유형 탭 */}
       <div className="relative">
-        <div role="tablist" aria-label="신청 유형" className="grid grid-cols-3 gap-2 rounded-[24px] bg-paper/[0.05] p-1.5">
+        <div role="tablist" aria-label="신청 유형" className="grid grid-cols-3 gap-2 rounded-[24px] bg-soft p-1.5">
           {TABS.map((t) => (
             <button
               key={t.k}
@@ -229,15 +230,14 @@ export default function ReserveForm() {
                 setError("");
               }}
               className={`rounded-[18px] px-2 py-3 text-center transition-colors duration-200 ${
-                kind === t.k ? "bg-paper text-ink" : "text-paper/75 hover:bg-paper/[0.06]"
+                kind === t.k ? "bg-white text-fg shadow-[0_1px_4px_rgb(0_0_0/0.12)]" : "text-sub hover:bg-soft-2"
               }`}
             >
               <span className="block text-[1.125rem] font-extrabold">{t.label}</span>
-              <span className={`block text-[0.8125rem] ${kind === t.k ? "text-ink/60" : "text-paper/45"}`}>{t.sub}</span>
+              <span className={`block text-[0.8125rem] ${kind === t.k ? "text-sub" : "text-sub"}`}>{t.sub}</span>
             </button>
           ))}
         </div>
-        <DogWalker size={76} />
       </div>
 
       <div className="mt-10 grid gap-9">
@@ -258,8 +258,8 @@ export default function ReserveForm() {
 
         {kind === "family" && (
           <>
-            <div className="rounded-[24px] border border-paper/10 bg-paper/[0.03] p-5 text-[1rem] leading-[1.6] text-paper/75">
-              부모님 대신 신청하시는 분의 연락처로 안내를 드립니다. 첫 눈도장 혜택은 <b className="text-paper">본인과 가족 2명</b>까지
+            <div className="rounded-[24px] border border-line bg-soft p-5 text-[1rem] leading-[1.6] text-sub">
+              부모님 대신 신청하시는 분의 연락처로 안내를 드립니다. 첫 눈도장 혜택은 <b className="text-fg">본인과 가족 2명</b>까지
               함께 쓸 수 있어요.
             </div>
             {contactBlock("신청하시는 분")}
@@ -278,7 +278,7 @@ export default function ReserveForm() {
             <label className="check">
               <input type="checkbox" checked={userConsent} onChange={(e) => setUserConsent(e.target.checked)} />
               <span>
-                <b>사용하실 분의 동의를 받았습니다.</b> <span className="text-tap">*</span>
+                <b>사용하실 분의 동의를 받았습니다.</b> <span className="text-forest">*</span>
               </span>
             </label>
           </>
@@ -286,6 +286,10 @@ export default function ReserveForm() {
 
         {kind === "org" && (
           <>
+            <div className="rounded-[24px] bg-forest p-5 text-[1rem] leading-[1.6] text-white">
+              지금 <b className="text-tap">사전 사용 예약</b>을 한 복지관은 <b className="text-tap">1년 동안 무료</b>로 써요. 스마트폰 교실에서 함께
+              설치하고, 복지관 전용 관리자 화면도 같이 안내해 드려요.
+            </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <Field label="기관명" req>
@@ -346,24 +350,24 @@ export default function ReserveForm() {
               <Chips name="알게 된 경로" options={SOURCES} value={source} onChange={(v) => setSource(v as string)} />
             </Group>
 
-            <div className={`relative rounded-[28px] border p-6 transition-colors sm:p-7 ${beta ? "border-mint/60 bg-mint/[0.06]" : "border-paper/12 bg-paper/[0.03]"}`}>
-              <p className="text-[0.875rem] font-semibold text-mint/80">체험단 = 평생 눈도장</p>
-              <p className="mt-1 pr-20 text-[1.25rem] leading-[1.4] font-semibold text-paper sm:pr-24">
+            <div className={`relative rounded-[28px] border p-6 transition-colors sm:p-7 ${beta ? "border-forest bg-forest/[0.05]" : "border-line bg-soft"}`}>
+              <p className="text-[0.875rem] font-semibold text-forest">체험단 = 평생 눈도장</p>
+              <p className="mt-1 text-[1.25rem] leading-[1.4] font-semibold text-fg">
                 출시 전에 먼저 써 보고 의견을 주시면, 평생 무료로 드려요.
               </p>
-              <dl className="mt-4 grid gap-2.5 text-[0.9375rem] leading-[1.6] text-paper/75">
+              <dl className="mt-4 grid gap-2.5 text-[0.9375rem] leading-[1.6] text-sub">
                 {BETA_INFO.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-2">
-                    <dt className="font-semibold text-paper">{k}</dt>
+                    <dt className="font-semibold text-fg">{k}</dt>
                     <dd>{v}</dd>
                   </div>
                 ))}
               </dl>
-              <label className="check mt-5 border-t border-paper/10 pt-5">
+              <label className="check mt-5 border-t border-line pt-5">
                 <input type="checkbox" checked={beta} onChange={(e) => setBeta(e.target.checked)} />
                 <span>
                   <b className="text-[1.125rem]">체험단(평생 눈도장)도 신청할게요</b>
-                  <span className="mt-1 block text-[0.9375rem] text-paper/60">뽑히지 않아도 첫 눈도장(출시 후 1년 무료)은 그대로예요.</span>
+                  <span className="mt-1 block text-[0.9375rem] text-sub">뽑히지 않아도 첫 눈도장(출시 후 1년 무료)은 그대로예요.</span>
                 </span>
               </label>
               {beta && (
@@ -377,7 +381,6 @@ export default function ReserveForm() {
                   </label>
                 </div>
               )}
-              <Dog pose="cape" motion="float" className="absolute -top-16 -right-1 h-20 w-20 sm:-top-12 sm:h-24 sm:w-24" />
             </div>
           </>
         )}
@@ -385,12 +388,12 @@ export default function ReserveForm() {
         {/* 스팸 방지용 숨은 칸 */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" value={f.website || ""} onChange={set("website")} />
 
-        <div className="grid gap-3 border-t border-paper/10 pt-8">
+        <div className="grid gap-3 border-t border-line pt-8">
           <label className="check">
             <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} />
             <span>
-              <b>개인정보 수집·이용에 동의합니다.</b> <span className="text-tap">*</span>
-              <span className="mt-1 block text-[0.9375rem] text-paper/60">
+              <b>개인정보 수집·이용에 동의합니다.</b> <span className="text-forest">*</span>
+              <span className="mt-1 block text-[0.9375rem] text-sub">
                 이름·연락처·이메일{kind === "org" ? "·기관 정보" : "·선택 항목"}을 사전 예약 확인, 출시·혜택 안내
                 {kind === "org" ? ", 기관 도입 상담" : ""}에 씁니다. 혜택 안내를 마치거나 동의를 철회하면 지체 없이 파기합니다.{" "}
                 <a href="/privacy" target="_blank" className="underline underline-offset-4">
@@ -402,14 +405,13 @@ export default function ReserveForm() {
           <label className="check">
             <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
             <span>
-              개발 소식 메일을 받아 볼게요. <span className="text-[0.875rem] text-paper/45">선택</span>
+              개발 소식 메일을 받아 볼게요. <span className="text-[0.875rem] text-sub">선택</span>
             </span>
           </label>
         </div>
 
         {error && (
-          <div data-error tabIndex={-1} role="alert" className="flex items-center gap-4 rounded-[22px] border border-tap/40 bg-tap/10 p-4 text-[1.0625rem] text-paper outline-none">
-            <img src="/dog/dog-dazed.webp" alt="" aria-hidden width={320} height={320} loading="lazy" className="h-16 w-16 shrink-0" />
+          <div data-error tabIndex={-1} role="alert" className="flex items-center gap-4 rounded-[22px] border border-tap/40 bg-tap/10 p-4 text-[1.0625rem] text-fg outline-none">
             {error}
           </div>
         )}
@@ -417,9 +419,9 @@ export default function ReserveForm() {
         <button
           type="submit"
           disabled={busy}
-          className="group inline-flex h-16 items-center justify-center gap-3 rounded-full bg-paper text-[1.25rem] font-extrabold text-forest transition-transform hover:scale-[1.01] active:scale-[0.98] disabled:opacity-60"
+          className="group inline-flex h-16 items-center justify-center gap-3 rounded-full bg-forest text-[1.25rem] font-extrabold text-white transition-transform hover:scale-[1.01] active:scale-[0.98] disabled:opacity-60"
         >
-          {busy ? "접수하는 중…" : kind === "org" ? "기관 신청하기" : "첫 눈도장 찍기"}
+          {busy ? "접수하는 중…" : kind === "org" ? "사전 사용 예약하기" : "첫 눈도장 찍기"}
         </button>
       </div>
     </form>

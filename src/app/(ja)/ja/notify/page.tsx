@@ -5,10 +5,10 @@ import SiteFooter from "@/components/SiteFooter";
 import NotifyForm from "@/components/reserve/NotifyForm";
 
 export const metadata: Metadata = {
-  title: "日本リリースのお知らせ登録",
-  description: "TapViewの日本リリース（2028年下半期予定）をいち早くお知らせします。提携・導入のご相談も受け付けています。",
+  title: "テスター応募 · 初期版を一緒に",
+  description: "TapView日本語版の初期版を使って感想を聞かせてくださるテスターを募集しています。初期版は無料。提携・導入のご相談も受け付けています。",
   alternates: { canonical: "/ja/notify" },
-  openGraph: { title: "日本リリースのお知らせ登録 · TapView", url: "https://tapview.app/ja/notify", images: [OG_IMAGE.ja] },
+  openGraph: { title: "テスター応募 · TapView", url: "https://tapview.app/ja/notify", images: [OG_IMAGE.ja] },
 };
 
 export default function NotifyPage() {
@@ -17,15 +17,15 @@ export default function NotifyPage() {
       <SiteHeader lang="ja" />
       <main className="px-5 pt-36 pb-24 sm:px-10 sm:pt-44">
         <div className="mx-auto max-w-[760px]">
-          <p className="text-[0.9375rem] font-semibold tracking-[0.04em] text-mint/80">日本版のお知らせ</p>
-          <h1 className="mt-4 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.15] font-semibold tracking-[-0.03em] text-paper">
-            日本でのリリースを、
+          <p className="text-[0.9375rem] font-semibold tracking-[0.04em] text-forest">テスター募集</p>
+          <h1 className="mt-4 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.15] font-semibold tracking-[-0.03em] text-fg">
+            日本語の初期版を、
             <br />
-            いちばん先にお届けします。
+            いちばん先に使ってみませんか。
           </h1>
-          <p className="mt-5 text-[1.125rem] leading-[1.7] text-paper/65">
-            TapViewは2027年に韓国でリリースし、日本では2028年下半期のリリースを予定しています。メールアドレスを登録していただくと、日本でのリリースやテスター募集をいち早くお知らせします。提携・導入のご相談もこちらからどうぞ。メールでも受け付けています：{" "}
-            <a href="mailto:tapview@tapview.app" className="text-paper underline underline-offset-4">
+          <p className="mt-5 text-[1.125rem] leading-[1.7] text-sub">
+            TapViewは2027年6月に韓国でリリースし、日本では2028年下半期のリリースを予定しています。その前に、日本語の初期版を使って感想を聞かせてくださるテスターを募集しています。初期版は無料です。提携・導入のご相談もこちらからどうぞ。メールでも受け付けています：{" "}
+            <a href="mailto:tapview@tapview.app" className="text-fg underline underline-offset-4">
               tapview@tapview.app
             </a>
           </p>

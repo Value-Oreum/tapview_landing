@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s · TapView",
   },
   description:
-    "タップすれば、自分の目に合う画面に。小さな文字で手が止まる瞬間を減らす、Android向けの読みやすさサポートアプリ TapView。日本でのリリース情報をいち早くお届けします。",
+    "TapViewは、自分の目に合わせてスマートフォン画面の読みやすさを高めるサービスです。日本語の初期版を使ってくださるテスターを募集しています。",
   applicationName: "TapView",
   keywords: ["TapView", "タップビュー", "老眼", "小さい文字", "文字を大きく", "読みやすさ", "シニア スマホ", "Android ユーザー補助", "スマホ教室"],
   authors: [{ name: "TapViewチーム", url: "https://tapview.app/ja" }],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: "https://tapview.app/ja",
     siteName: "TapView",
     title: "くっきり見えたら、タップ。— TapView",
-    description: "タップすれば、自分の目に合う画面に。日本リリースのお知らせ登録受付中。",
+    description: "タップすれば、自分の目にぴったりの画面。日本語の初期版テスターを募集中。",
     images: [OG_IMAGE.ja],
   },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.ja.url] },
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060807",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function JaRootLayout({ children }: { children: React.ReactNode }) {
@@ -47,7 +47,6 @@ export default function JaRootLayout({ children }: { children: React.ReactNode }
       </head>
       <body>
         <PrefsProvider>{children}</PrefsProvider>
-        <div className="grain" aria-hidden="true" />
         {/* 방문 통계(쿠키 없음)·실사용 속도 측정 */}
         <Analytics />
         <SpeedInsights />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Dog from "@/components/Dog";
+import CheckMark from "@/components/kit/CheckMark";
 import EmailField from "./EmailField";
 
 const TOPICS = ["일반 문의", "제휴·협력", "언론·취재", "복지관·기관"];
@@ -42,17 +42,17 @@ export default function ContactForm() {
   if (done)
     return (
       <div className="text-center" role="status">
-        <Dog pose="thumb" motion="bounce" className="mx-auto h-36 w-36" />
-        <p className="mt-6 text-[clamp(1.75rem,3.6vw,2.5rem)] font-semibold tracking-[-0.03em] text-paper">문의를 잘 받았습니다.</p>
-        <p className="mt-3 text-[1.125rem] text-paper/70">보내 주신 이메일로 답장드리겠습니다.</p>
+        <CheckMark className="mx-auto h-20 w-20" />
+        <p className="mt-6 text-[clamp(1.75rem,3.6vw,2.5rem)] font-semibold tracking-[-0.03em] text-fg">문의를 잘 받았습니다.</p>
+        <p className="mt-3 text-[1.125rem] text-sub">보내 주신 이메일로 답장드리겠습니다.</p>
       </div>
     );
 
   return (
     <form onSubmit={submit} noValidate className="grid gap-7">
       <fieldset>
-        <legend className="mb-3 text-[1.0625rem] font-semibold text-paper">
-          문의 유형 <span className="text-tap">*</span>
+        <legend className="mb-3 text-[1.0625rem] font-semibold text-fg">
+          문의 유형 <span className="text-forest">*</span>
         </legend>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="문의 유형">
           {TOPICS.map((t) => (
@@ -72,21 +72,21 @@ export default function ContactForm() {
       </fieldset>
       <div className="grid gap-5">
         <label className="block">
-          <span className="mb-2 block text-[1.0625rem] font-semibold text-paper">
-            이름 <span className="text-tap">*</span>
+          <span className="mb-2 block text-[1.0625rem] font-semibold text-fg">
+            이름 <span className="text-forest">*</span>
           </span>
           <input className="field" autoComplete="name" value={f.name || ""} onChange={set("name")} />
         </label>
         <div>
-          <label htmlFor="contact-email" className="mb-2 block text-[1.0625rem] font-semibold text-paper">
-            이메일 <span className="text-tap">*</span>
+          <label htmlFor="contact-email" className="mb-2 block text-[1.0625rem] font-semibold text-fg">
+            이메일 <span className="text-forest">*</span>
           </label>
           <EmailField id="contact-email" value={f.email || ""} onChange={(v) => setF((p) => ({ ...p, email: v }))} />
         </div>
       </div>
       <label className="block">
-        <span className="mb-2 block text-[1.0625rem] font-semibold text-paper">
-          문의 내용 <span className="text-tap">*</span>
+        <span className="mb-2 block text-[1.0625rem] font-semibold text-fg">
+          문의 내용 <span className="text-forest">*</span>
         </span>
         <textarea className="field min-h-44 py-4" value={f.message || ""} onChange={set("message")} />
       </label>
@@ -94,8 +94,8 @@ export default function ContactForm() {
       <label className="check">
         <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} />
         <span>
-          <b>개인정보 수집·이용에 동의합니다.</b> <span className="text-tap">*</span>
-          <span className="mt-1 block text-[0.9375rem] text-paper/60">
+          <b>개인정보 수집·이용에 동의합니다.</b> <span className="text-forest">*</span>
+          <span className="mt-1 block text-[0.9375rem] text-sub">
             이름·이메일·문의 내용을 답변에만 쓰고 답변 후 1년 안에 파기합니다.{" "}
             <a href="/privacy" target="_blank" className="underline underline-offset-4">
               자세히
@@ -104,14 +104,14 @@ export default function ContactForm() {
         </span>
       </label>
       {error && (
-        <p role="alert" className="rounded-[18px] border border-tap/40 bg-tap/10 p-4 text-[1.0625rem] text-paper">
+        <p role="alert" className="rounded-[18px] border border-tap/40 bg-tap/10 p-4 text-[1.0625rem] text-fg">
           {error}
         </p>
       )}
       <button
         type="submit"
         disabled={busy}
-        className="inline-flex h-16 items-center justify-center rounded-full bg-paper text-[1.1875rem] font-extrabold text-forest disabled:opacity-60"
+        className="inline-flex h-16 items-center justify-center rounded-full bg-forest text-[1.1875rem] font-extrabold text-white disabled:opacity-60"
       >
         {busy ? "보내는 중…" : "문의 보내기"}
       </button>

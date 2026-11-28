@@ -1,15 +1,16 @@
 /**
- * 공유 카드 이미지 (캔버스 → PNG). 강아지 캐릭터·눈도장·내 번호·QR(내 링크)을 한 장에.
+ * 공유 카드 이미지 (캔버스 → PNG). 흰 바탕에 눈도장·내 번호·QR(내 링크)을 한 장에.
  *   story  1080×1350 (인스타그램·사진·문자)
  *   square 1080×1080 (카카오톡 공유 카드)
+ * 2026-11-29 새 판: 캐릭터·빛 번짐 없이, 사이트와 같은 흰 바탕 + 딥그린 도장.
  */
 export type CardSize = "story" | "square";
 
 const W = 1080;
-const INK = "#060807";
-const PAPER = "#f2f4ef";
-const MINT = "#8bf2c2";
-const TAP = "#ffd45a";
+const FG = "#0f1511";
+const SUB = "#4e5652";
+const SOFT = "#f4f5f3";
+const LINE = "#e4e7e3";
 const FOREST = "#013f15";
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -32,11 +33,12 @@ function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number,
   g.closePath();
 }
 
+/** 눈도장: 딥그린 이중 원 + 글자, 살짝 기울여 찍은 느낌 */
 function stamp(g: CanvasRenderingContext2D, cx: number, cy: number, r: number, date: string, font: string) {
   g.save();
   g.translate(cx, cy);
   g.rotate((-12 * Math.PI) / 180);
-  g.strokeStyle = TAP;
+  g.strokeStyle = FOREST;
   g.lineWidth = r * 0.07;
   g.beginPath();
   g.arc(0, 0, r, 0, Math.PI * 2);
@@ -45,7 +47,7 @@ function stamp(g: CanvasRenderingContext2D, cx: number, cy: number, r: number, d
   g.beginPath();
   g.arc(0, 0, r * 0.84, 0, Math.PI * 2);
   g.stroke();
-  g.fillStyle = TAP;
+  g.fillStyle = FOREST;
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.font = `800 ${Math.round(r * 0.36)}px ${font}`;
@@ -76,60 +78,55 @@ export async function drawCard({
 
   const font = getComputedStyle(document.body).fontFamily;
   await Promise.all(["800 80px", "600 40px", "400 40px"].map((w) => document.fonts.load(`${w} ${font}`).catch(() => [])));
-  const [dog, logo] = await Promise.all([loadImage("/dog/dog-wave.webp"), loadImage("/brand/logo-white.webp")]);
+  const logo = await loadImage("/brand/logo-green.webp").catch(() => null);
 
-  // 바탕
-  const bg = g.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#0f4a28");
-  bg.addColorStop(0.55, "#0a2416");
-  bg.addColorStop(1, INK);
-  g.fillStyle = bg;
+  // 바탕: 흰 종이 + 아래쪽 연회색 띠
+  g.fillStyle = "#ffffff";
   g.fillRect(0, 0, W, H);
-  const glow = g.createRadialGradient(W * 0.72, H * 0.3, 10, W * 0.72, H * 0.3, W * 0.6);
-  glow.addColorStop(0, "rgba(139,242,194,0.18)");
-  glow.addColorStop(1, "rgba(139,242,194,0)");
-  g.fillStyle = glow;
-  g.fillRect(0, 0, W, H);
+  g.fillStyle = SOFT;
+  g.fillRect(0, H - (size === "story" ? 420 : 250), W, H);
+  g.fillStyle = LINE;
+  g.fillRect(0, H - (size === "story" ? 420 : 250), W, 2);
 
   // 로고
-  const lw = 230;
-  g.drawImage(logo, 80, 78, lw, (lw * logo.height) / logo.width);
+  if (logo) {
+    const lw = 230;
+    g.drawImage(logo, 80, 78, lw, (lw * logo.height) / logo.width);
+  }
 
   g.textAlign = "left";
   g.textBaseline = "alphabetic";
-  g.fillStyle = PAPER;
   if (size === "story") {
+    g.fillStyle = FG;
     g.font = `800 84px ${font}`;
     g.fillText("같이 첫 눈도장", 80, 275);
-    g.fillStyle = MINT;
+    g.fillStyle = FOREST;
     g.fillText("찍어요!", 80, 375);
 
-    stamp(g, 300, 640, 190, date, font);
-    g.drawImage(dog, 520, 420, 500, 500);
+    stamp(g, W / 2, 660, 220, date, font);
 
-    g.fillStyle = PAPER;
-    g.textAlign = "center";
+    g.fillStyle = FG;
     g.font = `800 92px ${font}`;
-    g.fillText(code, W / 2 - 70, 1000);
+    g.fillText(code, 80, 1040);
     g.font = `600 40px ${font}`;
-    g.fillStyle = "rgba(242,244,239,0.88)";
-    g.fillText("사전 예약하면 출시 후 1년 무료", W / 2 - 70, 1072);
-    g.fillStyle = MINT;
+    g.fillStyle = FG;
+    g.fillText("사전 예약하면 출시 후 1년 무료", 80, 1110);
+    g.fillStyle = SUB;
     g.font = `600 34px ${font}`;
-    g.fillText("본인 + 가족 2명까지 · #첫눈에탭", W / 2 - 70, 1126);
+    g.fillText("본인 + 가족 2명까지 · #첫눈에탭", 80, 1162);
   } else {
+    g.fillStyle = FG;
     g.font = `800 76px ${font}`;
     g.fillText("같이 첫 눈도장", 80, 255);
-    g.fillStyle = MINT;
+    g.fillStyle = FOREST;
     g.fillText("찍어요!", 80, 345);
-    stamp(g, 270, 600, 165, date, font);
-    g.drawImage(dog, 500, 330, 520, 520);
-    g.fillStyle = PAPER;
-    g.font = `600 40px ${font}`;
-    g.fillText("사전 예약하면 출시 후 1년 무료", 80, 900);
-    g.fillStyle = "rgba(242,244,239,0.7)";
+    stamp(g, 770, 520, 190, date, font);
+    g.fillStyle = FG;
+    g.font = `700 44px ${font}`;
+    g.fillText("사전 예약하면 출시 후 1년 무료", 80, 920);
+    g.fillStyle = SUB;
     g.font = `600 34px ${font}`;
-    g.fillText(`${code} · 본인 + 가족 2명까지`, 80, 958);
+    g.fillText(`${code} · 본인 + 가족 2명까지`, 80, 976);
   }
 
   // QR (내 링크) — 스토리 카드 오른쪽 아래
@@ -137,21 +134,24 @@ export async function drawCard({
     const QR = await import("qrcode");
     const q = document.createElement("canvas");
     await QR.toCanvas(q, invite, { margin: 1, width: 200, color: { dark: FOREST, light: "#ffffff" } });
-    roundRect(g, W - 80 - 236, H - 80 - 280, 236, 280, 28);
+    roundRect(g, W - 80 - 236, H - 80 - 300, 236, 280, 28);
     g.fillStyle = "#ffffff";
     g.fill();
-    g.drawImage(q, W - 80 - 218, H - 80 - 262, 200, 200);
+    g.strokeStyle = LINE;
+    g.lineWidth = 2;
+    g.stroke();
+    g.drawImage(q, W - 80 - 218, H - 80 - 282, 200, 200);
     g.fillStyle = FOREST;
     g.textAlign = "center";
     g.font = `600 26px ${font}`;
-    g.fillText("찍으면 바로 예약", W - 80 - 118, H - 80 - 22);
+    g.fillText("찍으면 바로 예약", W - 80 - 118, H - 80 - 42);
   }
 
   // 아래 주소
   g.textAlign = "left";
-  g.fillStyle = "rgba(242,244,239,0.6)";
-  g.font = `400 34px ${font}`;
-  g.fillText("tapview.app · 선명하게 보이면, 탭.", 80, H - 92);
+  g.fillStyle = SUB;
+  g.font = `400 32px ${font}`;
+  g.fillText("tapview.app · 선명하게 보이면, 탭.", 80, H - 80);
 
   return new Promise((res) => c.toBlob((b) => res(b), "image/png"));
 }

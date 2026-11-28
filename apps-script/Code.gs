@@ -397,9 +397,14 @@ function sendWelcome_(type, to, code, beta, name) {
     inner = '<p style="font-size:22px;font-weight:800;margin:0 0 12px;">문의 감사합니다.</p><p>' + hi + '보내 주신 문의에 이 메일 주소로 답장드리겠습니다.</p>';
     text = '탭뷰 문의를 잘 받았습니다. 곧 답장드리겠습니다.';
   } else if (type === 'japan') {
-    subject = '【TapView】日本リリースのお知らせ登録ありがとうございます';
-    inner = '<p style="font-size:22px;font-weight:800;margin:0 0 12px;">ご登録ありがとうございます。</p><p>TapView の日本リリース（2028年予定）が近づきましたら、このメールアドレスにいち早くお知らせします。</p>';
-    text = 'TapView 日本リリースのお知らせ登録ありがとうございます。';
+    // 2026-11-29: 일본어 페이지가 '테스터 응모 · 제휴 상담'으로 바뀜 (두 경우 모두에 맞는 문구)
+    subject = '【TapView】お申し込みありがとうございます';
+    inner = '<p style="font-size:22px;font-weight:800;margin:0 0 12px;">お申し込みありがとうございます。</p>' +
+      '<p>' + (name ? esc_(name) + ' 様、' : '') + 'TapView へのお申し込みを受け付けました。</p>' +
+      '<p>テスターにご応募いただいた方には、日本語の初期版の準備ができしだい、このメールアドレスにご連絡します。初期版は無料でお使いいただけます。</p>' +
+      '<p>提携・導入のご相談には、担当者からご返信します。</p>' +
+      '<p style="color:#6b706c;">日本でのリリースは2028年下半期を予定しています。</p>';
+    text = 'TapView へのお申し込みありがとうございます。テスターの方には日本語の初期版の準備ができしだいご連絡します。';
   } else return;
   send_(to, subject, frame_(inner, type === 'japan' ? 'ja' : 'ko'), text);
 }
